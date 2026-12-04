@@ -1,0 +1,11 @@
+def relatorio():
+    print("--- Relatorio De Livros ---")
+    print("--RELATORIO SEMANAL--")
+    print("Relatorio dos últimos 7 dias:")
+    print("Total de livros disponíveis: 3")
+    print("Livros emprestados e devolvidos:__")
+    print("===================================")
+    print("--RELATORIO MENSAL--")
+    print("Relatorio dos últimos 30 dias:")
+    print("Total de livros disponíveis: 3")
+    print("Livros emprestados e devolvidos:__")
