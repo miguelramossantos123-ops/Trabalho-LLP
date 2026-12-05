@@ -1,4 +1,7 @@
 def lista_livros():
+    """
+    Exibe os livros cadastrados e permite realizar as opreações disponíveis.
+    """
     print("📖 Lista De Livros")
     print("- A Metamorfose, Por Franz Kafka\n"
       "- Crime e Castigo, Por Fiódor Dostoiévski\n"

@@ -1,3 +1,4 @@
+from datetime import datetime
 livros = [
     {"nome": "A Metamorfose", "autor": "Franz Kafka", "disponivel": True},
     {"nome": "Crime e Castigo", "autor": "Fiódor Dostoiévski", "disponivel": True},
@@ -7,7 +8,10 @@ livros = [
 usuarios_cadastrados = []
 livros_alugados = []
 
-def usuarios():
+def usuarios2():
+    """
+        Função para cadastrar um novo usuário.
+        """
     print("\n👤 CADASTRO DE USUÁRIOS")
 
     nome = input("Digite seu nome e sobrenome: ").title()
@@ -39,9 +43,8 @@ def usuarios():
     })
 
     print(f"\nPrazer, {nome}! Seu cadastro foi concluído.")
-usuarios()
 
-def menu_inicial():
+def menu_iniciais():
     print("\n")
     print("⁔‿⁔‿⁔‿ Biblioteca Leia+ ‿⁔‿⁔‿⁔")
     print("\n")
@@ -57,6 +60,9 @@ def menu_inicial():
 
 
 def listar_livros():
+    """
+    Exibe a lista de livros cadastrados e seu status de disponibilidade.
+    """
     print("\n📖 LISTA DE LIVROS")
 
     for i, livro in enumerate(livros, 1):
@@ -66,6 +72,9 @@ def listar_livros():
 
 
 def usuarios():
+    """
+            Função para cadastrar um novo usuário administrador.
+            """
     print("\n👤 CADASTRO DE USUÁRIOS")
 
     nome = input("Digite seu nome e sobrenome: ").title()
@@ -80,6 +89,9 @@ def usuarios():
 
 
 def alugar_livro():
+    """
+    Gerencia o empréstimo de livros.
+    """
     print("\n📚 ALUGUEL DE LIVROS")
 
     email = input("Digite seu E-mail cadastrado: ")
@@ -124,7 +136,8 @@ def alugar_livro():
     livros_alugados.append({
         "usuario": usuario["nome"],
         "email": email,
-        "livro": livro["nome"]
+        "livro": livro["nome"],
+        "data_emprestimo": datetime.now().strftime("%d/%m/%Y")
     })
 
     print(f"\nLivro '{livro['nome']}' alugado com sucesso!")
@@ -132,6 +145,9 @@ def alugar_livro():
 
 
 def devolver_livro():
+    """
+    Gerencia a devolução de livros alugados.
+    """ 
     print("\n📦 DEVOLUÇÃO DE LIVROS")
 
     email = input("Digite seu E-mail cadastrado: ")
@@ -173,23 +189,26 @@ def devolver_livro():
 
     print("\nDevolução realizada com sucesso!")
 
+def menu_usuario():
+    """
+    Exibe o menu principal para os usuários.
+    """
+    while True:
 
-while True:
+        escolha = menu_iniciais()
 
-    escolha = menu_inicial()
+        if escolha == "1":
+            listar_livros()
 
-    if escolha == "1":
-        listar_livros()
+        elif escolha == "2":
+            alugar_livro()
 
-    elif escolha == "2":
-        alugar_livro()
+        elif escolha == "3":
+            devolver_livro()
 
-    elif escolha == "3":
-        devolver_livro()
+        elif escolha == "4":
+            print("\nObrigado por utilizar a Biblioteca Leia+!")
+            break
 
-    elif escolha == "4":
-        print("\nObrigado por utilizar a Biblioteca Leia+!")
-        break
-
-    else:
-        print("\nOpção inválida! Tente novamente.")
+        else:
+            print("\nOpção inválida! Tente novamente.")

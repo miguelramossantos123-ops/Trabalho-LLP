@@ -1,13 +1,19 @@
+from datetime import datetime
+import menu
+import menu_usuarios
+import zlista_livros 
+import relatorios
+import usuarios 
+import lista_usuarios
+
 print("Bem-vindo ao sistema de biblioteca!")
 pergunta = input("Você é usuário ou administrador? (Digite 'usuario' ou 'admin'): ")
 if pergunta.lower() == "admin":
     print("Você está no modo de administrador.")
-    import menu
-    import zlista_livros 
-    import relatorios
-    import usuarios
-    import lista_usuarios
-
+    menu.usuarios()
+    zlista_livros
+    usuarios
+    relatorios 
     while True:
         opcao = menu.menu_inicial()
 
@@ -17,13 +23,21 @@ if pergunta.lower() == "admin":
         elif opcao == "2":
             lista_usuarios.usuarios()
         elif opcao == "3":
-            relatorios.relatorio()
+            data_atual = datetime.now()
+            relatorios.gerar_relatorio(
+
+    menu_usuarios.livros_alugados,
+        data_atual.month,
+        data_atual.year
+    )
 
         break
 
 elif pergunta.lower() == "usuario":
     print("Você está no modo de usuário.")
-    import menu_usuarios
+    menu_usuarios.usuarios2()
+    menu_usuarios.menu_iniciais()
+
 
 else:
     print("Opção inválida.")

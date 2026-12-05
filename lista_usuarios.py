@@ -1,5 +1,8 @@
 usuarios_cadastrados = []
 def usuarios():
+    """
+        Função para cadastrar um novo usuário administrador.
+        """
     print("\n👤 CADASTRO DE USUÁRIOS")
 
     nome = input("Digite seu nome e sobrenome: ").title()

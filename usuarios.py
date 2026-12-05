@@ -1,4 +1,7 @@
 def usuarios():
+    """
+        Função para cadastrar um novo usuário administrador.
+        """
     email = input("--→ Digite seu E-mail:  ")
     confirmar_email = input(f"Você digitou '{email}'. Está correto? (s/n): ").lower()
     while confirmar_email != 's':

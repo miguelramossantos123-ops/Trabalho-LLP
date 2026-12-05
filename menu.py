@@ -1,4 +1,7 @@
 def usuarios():
+    """
+    Função para cadastrar um novo usuário administrador.
+    """
     print("\n👤 CADASTRO DE ADMINISTRADOR")
 
     nome = input("Digite seu nome e sobrenome: ").title()
@@ -25,10 +28,12 @@ def usuarios():
             print("Opção inválida! Por favor, digite 's' para sim ou 'n' para não.")
 
     print(f"\nPrazer, {nome}! Seu cadastro foi concluído.")
-usuarios()
 
 
 def menu_inicial(): 
+    """
+    Exibe as opções do menu principal e solicita ao usuário que escolha uma opção.
+    """ 
     print("\n")
     print(" ⁔‿⁔‿⁔‿⁔‿⁔‿⁔‿Biblioteca Leia+‿⁔‿⁔‿⁔‿⁔‿⁔‿⁔‿⁔")
     print("\n")
